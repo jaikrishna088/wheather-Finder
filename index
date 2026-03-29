@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyNode OS | AI Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0e14;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Left Side: Current Stats */
+        .stats-panel { text-align: center; border-right: 1px solid var(--border); padding-right: 20px; }
+        .temp-main { font-size: 5rem; font-weight: 200; }
+        
+        /* Right Side: Chart */
+        .chart-container { background: rgba(0,0,0,0.2); border-radius: 20px; padding: 15px; }
+
+        /* Gemini Box */
+        .ai-consultant {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(90deg, rgba(127, 0, 255, 0.1), rgba(0, 210, 255, 0.1));
+            border-radius: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .ai-tag { font-size: 0.7rem; letter-spacing: 2px; color: var(--primary); font-weight: bold; margin-bottom: 8px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="header"><h1>SKYNODE // ANALYTICS</h1></div>
+
+        <div class="grid-layout">
+            <div class="stats-panel">
+                <p style="opacity: 0.6; letter-spacing: 2px;">BERLIN, DE</p>
+                <h1 class="temp-main">4.7°</h1>
+                <p id="conditionText">CLOUDY</p>
+                <div style="margin-top: 20px; font-size: 0.8rem; opacity: 0.8;">
+                    <p>LAT: 52.52</p>
+                    <p>LON: 13.42</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="weatherChart"></canvas>
+            </div>
+
+            <div class="ai-consultant">
+                <span class="ai-tag">GEMINI AI INSIGHT</span>
+                <p id="aiText">Analyzing the 24-hour temperature cycle... "Morning chill at 3°C will transition to a peak of 10°C. Perfect for a brisk walk, but keep your jacket zipped."</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data from your JSON
+        const hourlyLabels = ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00", "00:00"];
+        const hourlyTemps = [4.7, 4.4, 4.9, 9.6, 10.0, 7.0, 5.2];
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('weatherChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: hourlyLabels,
+                datasets: [{
+                    label: 'Temperature (°C)',
+                    data: hourlyTemps,
+                    borderColor: '#00d2ff',
+                    backgroundColor: 'rgba(0, 210, 255, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#00d2ff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#fff' } },
+                    x: { grid: { display: false }, ticks: { color: '#fff' } }
+                }
+            }
+        });
+
+        // Add your Gemini API fetch logic here (as shown in previous example)
+        // to make the "aiText" dynamic based on the JSON data!
+    </script>
+</body>
+</html>
